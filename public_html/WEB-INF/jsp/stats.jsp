@@ -5,7 +5,7 @@
   GET /api/stats?pw=...&reset=1 — 집계 초기화
 
   응답 형태는 기존 Netlify 함수와 동일하다(대시보드 코드를 고치지 않기 위해).
-    { today, total, days:[{date,count}], posts:[{path,count}], date }
+    { today, total, days:[{date,count}], posts:[{path,count}], daily:{date:{path:count}}, date }
 
   글감 보드(/new)용 분기 — 아래 declarations 블록 참조
     GET  /api/stats?topics=1&pw=...          목록(삭제분 제외)
@@ -476,12 +476,22 @@
 
   java.util.List<String[]> days  = new java.util.ArrayList<String[]>();
   java.util.List<String[]> posts = new java.util.ArrayList<String[]>();
+  // 글별 일자 조회수 — 날짜 오름차순으로 묶는다. { "2026-12-09": [[path,count],...] }
+  java.util.TreeMap<String, java.util.List<String[]>> daily = new java.util.TreeMap<String, java.util.List<String[]>>();
   synchronized (m) {
     for (java.util.Map.Entry<String, Long> e : m.entrySet()) {
       String k = e.getKey();
       String v = String.valueOf(e.getValue());
       if (k.startsWith("T:"))      days.add(new String[]{ k.substring(2), v });
       else if (k.startsWith("P:")) posts.add(new String[]{ k.substring(2), v });
+      else if (k.startsWith("D:")) {
+        int bar = k.indexOf('|');
+        if (bar < 0) continue;
+        String d = k.substring(2, bar);
+        java.util.List<String[]> l = daily.get(d);
+        if (l == null) { l = new java.util.ArrayList<String[]>(); daily.put(d, l); }
+        l.add(new String[]{ k.substring(bar + 1), v });
+      }
     }
   }
 
@@ -510,6 +520,19 @@
     if (i > 0) b.append(',');
     b.append("{\"path\":\"").append(jsonEscape(posts.get(i)[0])).append("\",\"count\":").append(posts.get(i)[1]).append('}');
   }
-  b.append("],\"date\":\"").append(kst).append("\"}");
+  b.append("],\"daily\":{");
+  boolean firstDay = true;
+  for (java.util.Map.Entry<String, java.util.List<String[]>> e : daily.entrySet()) {
+    if (!firstDay) b.append(',');
+    firstDay = false;
+    b.append('"').append(jsonEscape(e.getKey())).append("\":{");
+    java.util.List<String[]> l = e.getValue();
+    for (int i = 0; i < l.size(); i++) {
+      if (i > 0) b.append(',');
+      b.append('"').append(jsonEscape(l.get(i)[0])).append("\":").append(l.get(i)[1]);
+    }
+    b.append('}');
+  }
+  b.append("},\"date\":\"").append(kst).append("\"}");
   out.print(b.toString());
 %>

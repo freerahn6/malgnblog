@@ -12,6 +12,13 @@
     m.put(key, Long.valueOf((cur == null ? 0L : cur.longValue()) + 1L));
   }
 
+  // D: 를 뺀 키 수. 새 경로가 처음 들어올 때만 불린다(기존 경로는 containsKey 에서 끝난다).
+  static int pageKeyCount(java.util.Map<String, Long> m) {
+    int n = 0;
+    for (String k : m.keySet()) if (!k.startsWith("D:")) n++;
+    return n;
+  }
+
   // 사이트가 실제로 만드는 경로 모양만 통과시킨다. 여기서 걸러야 집계가 쓰레기로 안 찬다.
   static boolean validPath(String p) {
     if (p == null || p.length() == 0 || p.length() > 200) return false;
@@ -51,12 +58,19 @@
 
   java.util.Map<String, Long> m = store(ctx);
   synchronized (m) {
-    String dayKey = "T:" + todayKST();
+    String today = todayKST();
+    String dayKey = "T:" + today;
     String pageKey = "P:" + p;
     // 상한은 페이지 키에만 건다. 일자 키(연 365개)까지 막으면 일별 통계가 조용히 얼어붙는다.
-    boolean pageAllowed = m.containsKey(pageKey) || m.size() < MAX_KEYS;
+    // 글별 일자 키(D:)는 날마다 늘어나므로 상한 계산에서 뺀다 — 넣으면 몇 달 뒤 새 글이 집계되지 않는다.
+    boolean pageAllowed = m.containsKey(pageKey) || pageKeyCount(m) < MAX_KEYS;
     bump(m, dayKey);
-    if (pageAllowed) bump(m, pageKey);
+    if (pageAllowed) {
+      bump(m, pageKey);
+      // 글별 일자 조회수 "D:2026-12-09|/lms/slug/" — 콘솔이 기간별 글 순위를 낸다.
+      // '|' 는 validPath 가 막는 문자라 날짜와 경로가 섞이지 않는다.
+      bump(m, "D:" + today + "|" + p);
+    }
     save(ctx, m);
   }
 %>
