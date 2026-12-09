@@ -211,6 +211,7 @@ td .sub{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
 #chart svg,#dchart svg{max-width:100%;height:auto}
 #chart,#dchart{position:relative}
 .panel h2 .tabs{flex-wrap:wrap}
+.post-note{font-size:12.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 12px}
 .range-text{font-size:12px;font-weight:500;color:var(--muted);margin-left:8px}
 .range-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;color:var(--muted)}
 .range-pick label{display:inline-flex;align-items:center;gap:6px}
@@ -289,6 +290,8 @@ var POSTS=[];                // 조인된 글 목록(발행+비게시)
 var STATS={today:0,total:0,days:[],posts:[],date:""};
 var DAYS=[];                 // STATS.days (통계 화면이 참조)
 var TODAY="";                // STATS.date (KST)
+var DAILY={};                // STATS.daily — {날짜:{경로:조회수}} 글별 일자 조회수(2026-12-09 수집 시작)
+var DAILY_SINCE="";          // 글별 일자 기록이 있는 첫 날
 var DATASTATE="loading";     // loading | ok | error  (empty는 각 화면이 실데이터로 판단)
 var DEV="normal";            // (구 상태-시연 잔재. 항상 normal — 아래 화면들의 DEV 분기는 비활성)
 /* ---- 글감(대기중) ----
@@ -306,6 +309,8 @@ function buildData(stats,manifest){
   STATS=stats||{today:0,total:0,days:[],posts:[],date:""};
   DAYS=(STATS.days||[]).slice();
   TODAY=STATS.date||"";
+  DAILY=STATS.daily||{};
+  DAILY_SINCE=Object.keys(DAILY).sort()[0]||"";
   var vmap={};(STATS.posts||[]).forEach(function(p){vmap[p.path]=p.count;});
   POSTS=((manifest&&manifest.posts)||[]).map(function(p){
     return {file:p.path,path:p.path,slug:p.slug||"",title:p.title||"",
@@ -725,12 +730,33 @@ function renderStats(v){
     '<div class="stat"><div class="lbl">최고일</div><div class="val">'+fmt(peak.count)+'</div><div class="sub">'+peak.date+'</div></div>'+
     '<div class="stat"><div class="lbl">오늘</div><div class="val">'+fmt(STATS.today)+'</div><div class="sub">어제 '+fmt(yday)+'</div></div>'+
     '</div>';
-  // 순위표
-  var ranked=POSTS.filter(function(p){return p.status==='published'}).slice().sort(function(a,b){return b.views-a.views});
-  var maxV=(ranked[0]&&ranked[0].views)||1;
-  var rankRows=ranked.map(function(p,i){var w=Math.round(p.views/maxV*100);
-    return '<tr><td class="rank">'+(i+1)+'</td><td><a href="#/posts/edit?file='+encodeURIComponent(p.file)+'">'+esc(p.title)+'</a><div class="bar"><span style="width:'+w+'%"></span></div></td><td class="n">'+fmt(p.views)+'</td></tr>';
+  // 순위표 — '전체'는 누적값, 그 밖의 기간은 글별 일자 기록을 기간만큼 더한다.
+  // 글별 일자 기록은 수집을 시작한 날(DAILY_SINCE)부터만 있다. 그 전 기간은 되살릴 수 없다.
+  var useAll=STAT_PERIOD==='all'||!DAILY_SINCE||rg[1]<DAILY_SINCE;
+  var postNote='';
+  var vOf;
+  if(useAll){
+    vOf=function(p){return p.views};
+    if(STAT_PERIOD!=='all')postNote=DAILY_SINCE
+      ?'글별 기간 조회수는 '+DAILY_SINCE+'부터 기록됩니다. 이 기간은 기록 전이라 아래는 <b>누적</b> 조회수입니다.'
+      :'글별 기간 조회수는 이번 업데이트부터 기록됩니다. 기록이 쌓이기 전이라 아래는 <b>누적</b> 조회수입니다.';
+  }else{
+    var pv={};
+    for(var dd=rg[0]<DAILY_SINCE?DAILY_SINCE:rg[0],g=0;dd<=rg[1]&&g<4000;dd=dayAdd(dd,1),g++){
+      var day=DAILY[dd];if(!day)continue;
+      for(var k in day)if(Object.prototype.hasOwnProperty.call(day,k))pv[k]=(pv[k]||0)+day[k];
+    }
+    vOf=function(p){return pv[p.path]||0};
+    if(rg[0]<DAILY_SINCE)postNote='글별 기간 조회수는 '+DAILY_SINCE+'부터 기록됩니다. 그 전 날짜는 아래 합계에 들어 있지 않습니다.';
+  }
+  var ranked=POSTS.filter(function(p){return p.status==='published'}).map(function(p){return {p:p,v:vOf(p)}})
+    .filter(function(x){return useAll||x.v>0}).sort(function(a,b){return b.v-a.v});
+  var maxV=(ranked[0]&&ranked[0].v)||1;
+  var rankRows=ranked.map(function(x,i){var p=x.p,w=Math.round(x.v/maxV*100);
+    return '<tr><td class="rank">'+(i+1)+'</td><td><a href="#/posts/edit?file='+encodeURIComponent(p.file)+'">'+esc(p.title)+'</a><div class="bar"><span style="width:'+w+'%"></span></div></td><td class="n">'+fmt(x.v)+'</td></tr>';
   }).join('');
+  if(!rankRows)rankRows='<tr><td colspan="3" class="empty" style="padding:28px;text-align:center">이 기간에 조회된 글이 없습니다.</td></tr>';
+  var postRange=useAll?'누적':rangeText;
   // 그룹지표 탭 (phase-2 자리)
   var groupTabs='<div class="tabs" role="tablist" style="margin-bottom:14px">'+
     '<button class="'+(STAT_GROUP==='none'?'on':'')+'" onclick="STAT_GROUP=\'none\';route()">순위</button>'+
@@ -747,7 +773,7 @@ function renderStats(v){
   v.innerHTML=head+
     '<div class="panel"><h2>기간 선택 <span class="range-text">'+rangeText+'</span><span class="sp"></span>'+periodTabs+'</h2>'+picker+'<div id="chart"></div></div>'+
     summary+
-    '<div class="panel"><h2>글별 조회수</h2>'+groupTabs+groupBody+'</div>';
+    '<div class="panel"><h2>글별 조회수 <span class="range-text">'+postRange+'</span></h2>'+(postNote?'<div class="post-note">'+postNote+'</div>':'')+groupTabs+groupBody+'</div>';
   drawChart($('chart'),per);
 }
 
