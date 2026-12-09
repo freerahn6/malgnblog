@@ -210,6 +210,12 @@ td .sub{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
 /* SVG 차트 */
 #chart svg,#dchart svg{max-width:100%;height:auto}
 #chart,#dchart{position:relative}
+.panel h2 .tabs{flex-wrap:wrap}
+.range-text{font-size:12px;font-weight:500;color:var(--muted);margin-left:8px}
+.range-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.range-pick label{display:inline-flex;align-items:center;gap:6px}
+.range-pick input[type=date]{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:34px}
+.range-pick .msg{color:var(--red);font-size:12px}
 #chart svg{cursor:crosshair;touch-action:pan-y}
 .chart-tip{position:absolute;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);
   border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.4;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.12);
@@ -538,6 +544,8 @@ function drawChart(mount,days){
   var pts=days.map(function(d,i){var x=pad+(n<=1?iw/2:iw*i/(n-1));var y=pad+ih-(d.count/max)*ih;return [x,y,d]});
   var poly=pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ');
   var area='M '+pad+' '+base+' L '+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L ')+' L '+pts[n-1][0].toFixed(1)+' '+base+' Z';
+  /* 하루짜리(오늘·어제)는 선이 성립하지 않는다 — 왼쪽 바닥에서 점까지 기운 삼각형이 그려지던 것을 막대로 바꾼다 */
+  if(n===1){var bx=pts[0][0];area='M '+(bx-36)+' '+base+' L '+(bx-36)+' '+pts[0][1].toFixed(1)+' L '+(bx+36)+' '+pts[0][1].toFixed(1)+' L '+(bx+36)+' '+base+' Z';}
   var dots=pts.map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.5" fill="var(--accent)"><title>'+p[2].date+': '+fmt(p[2].count)+'</title></circle>'}).join('');
   function lbl(p){return '<text x="'+p[0].toFixed(1)+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+p[2].date.slice(5)+'</text>'}
   var labels=[lbl(pts[0])];if(n>2)labels.push(lbl(pts[Math.floor(n/2)]));if(n>1)labels.push(lbl(pts[n-1]));
@@ -657,26 +665,65 @@ function programUpdate(){
    ========================================================================= */
 var STAT_PERIOD='30';
 var STAT_GROUP='none';
+var STAT_FROM='',STAT_TO='';   // 기간 지정(custom) 값 'YYYY-MM-DD'
+/* 'YYYY-MM-DD' 날짜 산술 — 달력 날짜만 다루므로 UTC 필드로 계산해 브라우저 표준시대와 무관하게 한다.
+   TODAY(STATS.date)가 이미 KST 날짜다. */
+function dayAdd(s,k){var a=s.split('-'),d=new Date(Date.UTC(+a[0],a[1]-1,+a[2]+k));return d.toISOString().slice(0,10);}
+function firstDay(){return DAYS.length?DAYS[0].date:TODAY;}
+/* 선택한 기간의 [시작, 끝] — 개수가 아니라 달력 기준이다(서버는 조회가 있던 날만 보내므로
+   예전처럼 뒤에서 N개를 자르면 빈 날이 있을 때 N일보다 더 거슬러 올라간다) */
+function periodRange(){
+  var t=TODAY||(DAYS.length?DAYS[DAYS.length-1].date:'');
+  if(STAT_PERIOD==='today')return [t,t];
+  if(STAT_PERIOD==='yesterday'){var y=dayAdd(t,-1);return [y,y];}
+  if(STAT_PERIOD==='7')return [dayAdd(t,-6),t];
+  if(STAT_PERIOD==='30')return [dayAdd(t,-29),t];
+  if(STAT_PERIOD==='custom'&&STAT_FROM&&STAT_TO)return STAT_FROM<=STAT_TO?[STAT_FROM,STAT_TO]:[STAT_TO,STAT_FROM];
+  return [firstDay(),t];
+}
+/* 범위 안의 모든 날을 채운다 — 조회가 없던 날은 0으로 */
 function periodDays(){
-  if(STAT_PERIOD==='today')return DAYS.slice(-1);
-  if(STAT_PERIOD==='7')return DAYS.slice(-7);
-  if(STAT_PERIOD==='30')return DAYS.slice(-30);
-  return DAYS.slice();
+  var r=periodRange(),m={};DAYS.forEach(function(d){m[d.date]=d.count});
+  var out=[],d=r[0],guard=0;
+  while(d<=r[1]&&guard++<4000){out.push({date:d,count:m[d]||0});d=dayAdd(d,1);}
+  return out;
+}
+function countOn(date){for(var i=DAYS.length-1;i>=0;i--)if(DAYS[i].date===date)return DAYS[i].count;return 0;}
+function setPeriod(p){
+  STAT_PERIOD=p;
+  if(p==='custom'&&!STAT_FROM){var r=[dayAdd(TODAY,-29),TODAY];STAT_FROM=r[0]<firstDay()?firstDay():r[0];STAT_TO=TODAY;}
+  route();
+}
+function applyRange(){
+  var f=$('st-from').value,t=$('st-to').value,msg=$('st-range-msg');
+  if(!f||!t){msg.textContent='시작일과 종료일을 모두 고르세요.';return;}
+  if(f>t){var x=f;f=t;t=x;}
+  STAT_FROM=f;STAT_TO=t;STAT_PERIOD='custom';route();
 }
 function renderStats(v){
   var head='<div class="pagehead"><h1>통계</h1><span class="meta">'+(TODAY||'-')+' 기준 (KST)</span></div>';
   if(!DAYS.length){v.innerHTML=head+'<div class="panel empty"><div class="big">📈</div>아직 조회 데이터가 없습니다.</div>';return;}
-  var per=periodDays();
+  var per=periodDays(),rg=periodRange();
   var sum=per.reduce(function(s,d){return s+d.count},0);
-  var avg=Math.round(sum/per.length);
-  var peak=per.reduce(function(m,d){return d.count>m.count?d:m},per[0]);
-  var tabBtn=function(val,lbl){return '<button class="'+(STAT_PERIOD===val?'on':'')+'" onclick="STAT_PERIOD=\''+val+'\';route()">'+lbl+'</button>'};
-  var periodTabs='<div class="tabs" role="tablist">'+tabBtn('today','오늘')+tabBtn('7','7일')+tabBtn('30','30일')+tabBtn('all','전체')+'</div>';
+  var avg=per.length?Math.round(sum/per.length):0;
+  var peak=per.reduce(function(m,d){return d.count>m.count?d:m},per[0]||{count:0,date:'-'});
+  var tabBtn=function(val,lbl){return '<button class="'+(STAT_PERIOD===val?'on':'')+'" onclick="setPeriod(\''+val+'\')">'+lbl+'</button>'};
+  var periodTabs='<div class="tabs" role="tablist">'+tabBtn('today','오늘')+tabBtn('yesterday','어제')+tabBtn('7','7일')+tabBtn('30','30일')+tabBtn('all','전체')+tabBtn('custom','기간 지정')+'</div>';
+  var rangeText=rg[0]===rg[1]?rg[0]:rg[0]+' ~ '+rg[1]+' ('+per.length+'일)';
+  var picker=STAT_PERIOD!=='custom'?'':
+    '<div class="range-pick">'+
+      '<label>시작일 <input type="date" id="st-from" value="'+STAT_FROM+'" min="'+firstDay()+'" max="'+TODAY+'"></label>'+
+      '<span>~</span>'+
+      '<label>종료일 <input type="date" id="st-to" value="'+STAT_TO+'" min="'+firstDay()+'" max="'+TODAY+'"></label>'+
+      '<button class="btn primary" onclick="applyRange()">조회</button>'+
+      '<span class="msg" id="st-range-msg"></span>'+
+    '</div>';
+  var yday=countOn(dayAdd(TODAY,-1));
   var summary='<div class="cards">'+
     '<div class="stat"><div class="lbl">기간 합계</div><div class="val">'+fmt(sum)+'</div></div>'+
     '<div class="stat"><div class="lbl">일 평균</div><div class="val">'+fmt(avg)+'</div></div>'+
     '<div class="stat"><div class="lbl">최고일</div><div class="val">'+fmt(peak.count)+'</div><div class="sub">'+peak.date+'</div></div>'+
-    '<div class="stat"><div class="lbl">오늘</div><div class="val">'+fmt(STATS.today)+'</div></div>'+
+    '<div class="stat"><div class="lbl">오늘</div><div class="val">'+fmt(STATS.today)+'</div><div class="sub">어제 '+fmt(yday)+'</div></div>'+
     '</div>';
   // 순위표
   var ranked=POSTS.filter(function(p){return p.status==='published'}).slice().sort(function(a,b){return b.views-a.views});
@@ -698,7 +745,7 @@ function renderStats(v){
     groupBody='<div class="empty"><div class="big">🚧</div>그룹 지표(카테고리·퍼널·저자)는 <b>준비중</b>입니다.<br><span style="font-size:12px">phase-2 — build.py <code>_pmeta</code> 확장 후 클라이언트 조인으로 제공 (기획서 4.2)</span></div>';
   }
   v.innerHTML=head+
-    '<div class="panel"><h2>기간 선택 <span class="sp"></span>'+periodTabs+'</h2><div id="chart"></div></div>'+
+    '<div class="panel"><h2>기간 선택 <span class="range-text">'+rangeText+'</span><span class="sp"></span>'+periodTabs+'</h2>'+picker+'<div id="chart"></div></div>'+
     summary+
     '<div class="panel"><h2>글별 조회수</h2>'+groupTabs+groupBody+'</div>';
   drawChart($('chart'),per);
