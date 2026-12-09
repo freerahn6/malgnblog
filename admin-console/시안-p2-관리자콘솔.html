@@ -209,6 +209,12 @@ td .sub{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
 #tui-mount .toastui-editor-contents td,#tui-mount .toastui-editor-contents th{border:1px solid var(--line)}
 /* SVG 차트 */
 #chart svg,#dchart svg{max-width:100%;height:auto}
+#chart,#dchart{position:relative}
+#chart svg{cursor:crosshair;touch-action:pan-y}
+.chart-tip{position:absolute;pointer-events:none;background:var(--card);color:var(--text);border:1px solid var(--line);
+  border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.4;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.12);
+  transform:translate(-50%,calc(-100% - 12px));display:none;z-index:5}
+.chart-tip b{display:block;font-size:15px;color:var(--accent)}
 /* 개발자용 상태 시연 */
 .devbar{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-left:auto}
 .devbar select{font-size:11px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--muted)}
@@ -537,7 +543,39 @@ function drawChart(mount,days){
   var labels=[lbl(pts[0])];if(n>2)labels.push(lbl(pts[Math.floor(n/2)]));if(n>1)labels.push(lbl(pts[n-1]));
   mount.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="일별 조회수 추이">'+
     '<path d="'+area+'" fill="var(--accent-soft)" opacity=".55"/>'+
-    '<polyline points="'+poly+'" fill="none" stroke="var(--accent)" stroke-width="2"/>'+dots+labels.join('')+'</svg>';
+    '<polyline points="'+poly+'" fill="none" stroke="var(--accent)" stroke-width="2"/>'+dots+labels.join('')+
+    '<line class="hv-line" x1="0" y1="'+pad+'" x2="0" y2="'+base+'" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>'+
+    '<circle class="hv-dot" r="5" fill="var(--accent)" stroke="var(--card)" stroke-width="2" visibility="hidden"/>'+
+    '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="transparent" class="hv-hit"/></svg>'+
+    '<div class="chart-tip" role="status" aria-live="polite"></div>';
+  /* 마우스 오버 — 커서와 가장 가까운 날짜를 찾아 안내선·강조점·말풍선을 띄운다.
+     점(r=2.5)을 정확히 겨누지 않아도 되도록 차트 영역 전체가 감지 대상이다. */
+  var svg=mount.querySelector('svg'),tip=mount.querySelector('.chart-tip'),
+      vl=svg.querySelector('.hv-line'),vd=svg.querySelector('.hv-dot');
+  var WD=['일','월','화','수','목','금','토'];
+  function wd(s){var a=s.split('-');return WD[new Date(Date.UTC(+a[0],a[1]-1,+a[2])).getUTCDay()]}
+  function show(clientX){
+    var r=svg.getBoundingClientRect();if(!r.width)return;
+    var vx=(clientX-r.left)*W/r.width;
+    var i=n<=1?0:Math.round((vx-pad)/iw*(n-1));i=Math.max(0,Math.min(n-1,i));
+    var p=pts[i];
+    vl.setAttribute('x1',p[0]);vl.setAttribute('x2',p[0]);vl.setAttribute('visibility','visible');
+    vd.setAttribute('cx',p[0]);vd.setAttribute('cy',p[1]);vd.setAttribute('visibility','visible');
+    tip.innerHTML=p[2].date+' ('+wd(p[2].date)+')<b>'+fmt(p[2].count)+'회</b>';
+    /* SVG 요소에는 offsetLeft/Top 이 없다(undefined → NaN) — 컨테이너와의 화면 좌표 차로 잡는다 */
+    var mr=mount.getBoundingClientRect(),
+        left=(r.left-mr.left)+p[0]*(r.width/W),top=(r.top-mr.top)+p[1]*(r.height/H);
+    tip.style.display='block';
+    /* 양 끝에서 말풍선이 차트 밖으로 잘리지 않게 좌우를 붙잡는다 */
+    var half=tip.offsetWidth/2,mw=mount.clientWidth;
+    left=Math.max(half,Math.min(mw-half,left));
+    tip.style.left=left+'px';tip.style.top=top+'px';
+  }
+  function hide(){tip.style.display='none';vl.setAttribute('visibility','hidden');vd.setAttribute('visibility','hidden')}
+  svg.addEventListener('mousemove',function(e){show(e.clientX)});
+  svg.addEventListener('mouseleave',hide);
+  svg.addEventListener('touchstart',function(e){if(e.touches[0])show(e.touches[0].clientX)},{passive:true});
+  svg.addEventListener('touchmove',function(e){if(e.touches[0])show(e.touches[0].clientX)},{passive:true});
 }
 
 /* =========================================================================
