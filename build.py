@@ -406,9 +406,12 @@ tail=tail.replace('</main>','</main>'+BAN_RIGHT+'</div>',1)
 def excerpt(s,n=88):
     s=s.strip(); return s if len(s)<=n else s[:n].rsplit(' ',1)[0]+'…'
 feat=sorted(arts,key=lambda x:x.get('date',''),reverse=True)[0]  # 최신글 자동 헤드라인
+# 목록 카드의 커버는 data URI 가 아니라 실제 파일(/assets/og/)로 건다. Googlebot 은 HTML 을 앞 2MB(압축 해제 기준)
+# 까지만 읽는데, 인라인하면 글이 쌓일수록 목록이 커져(2026-12-15 /hrd/ 3.5MB) 뒤쪽 글 링크가 잘린다.
 def card_cover(a,extra=''):
+    _k=a["slug"] if a["slug"] in IMG else '_default'
     return (f'<div class="cover"><img class="cover-img" loading="lazy" '
-            f'src="{IMG.get(a["slug"],COVERS[1])}" alt="{H.escape(a["title"])}"><span class="scrim"></span>'
+            f'src="/assets/og/{_k}.jpg" alt="{H.escape(a["title"])}"><span class="scrim"></span>'
             f'<span class="cat">{CATL[a["category"]]}</span>{extra}</div>')
 _fn,_fr,_fre,_fen,_fem=author_of(feat)
 featured_html=('<article class="featured">'+card_cover(feat,'<span class="ctitle">HEADLINE</span>')+
@@ -516,9 +519,12 @@ print("ALL pages:",made_all)
 # ---- sitemap.xml + robots.txt ----
 gmax=max((a.get('date','') for a in arts), default='2026-07-14')
 entries=[(SITE+"/",gmax,"daily")]
-entries+=[(SITE+u,gmax,"weekly") for u in made_all]
-entries+=[(f"{SITE}/{c}/",gmax,"weekly") for c in made_cats]
-entries+=[(f"{SITE}/{a['category']}/{a['slug']}/",a.get('date',gmax),"monthly") for a in arts]
+# /all/page/2 이후는 noindex 라 사이트맵에 넣지 않는다(색인 요청과 색인 금지가 부딪친다).
+entries+=[(SITE+"/all/",gmax,"weekly")]
+# lastmod 는 실제 변경일이어야 구글이 쓴다 — 카테고리는 그 카테고리 최신 글, 글은 updated 기준.
+def _mod(a): return max(a.get('date') or '',a.get('updated') or '') or gmax
+entries+=[(f"{SITE}/{c}/",max(_mod(a) for a in arts if a['category']==c),"weekly") for c in made_cats]
+entries+=[(f"{SITE}/{a['category']}/{a['slug']}/",_mod(a),"monthly") for a in arts]
 sm=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for loc,mod,freq in entries:
     sm.append(f'  <url><loc>{loc}</loc><lastmod>{mod}</lastmod><changefreq>{freq}</changefreq></url>')
