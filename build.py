@@ -924,3 +924,22 @@ if os.path.isfile(_mock):
 open(f"{_D}/published-count.txt",'w',encoding='utf-8').write(str(len(arts)))
 print("TOTAL articles:",len(arts))
 EOF=1
+
+# ---- 구글 검색 차단 (2026-12-23 마스터 지시) ----
+# 구글 검색 유입은 새 블로그(contents.malgnsoft.com)가 맡는다. 이 블로그는 네이버·다음 등 다른 채널용으로 남긴다.
+# 그래서 모든 HTML 에 googlebot 전용 noindex 를 넣는다 — 네이버(Yeti)·다음은 영향을 받지 않는다.
+# ⚠ robots.txt 로 Googlebot 을 막지 말 것: 페이지를 못 읽으면 이 noindex 도 못 읽어 주소만 검색에 남는다.
+# 되돌리려면 이 블록을 지운다.
+_GNOINDEX='<meta name="googlebot" content="noindex">'
+_gn=0
+for _dp,_dn,_fns in os.walk(OUT):
+    if 'WEB-INF' in _dp: continue
+    for _f in _fns:
+        if not _f.endswith('.html'): continue
+        _p=os.path.join(_dp,_f); _h=open(_p,encoding='utf-8').read()
+        if _GNOINDEX in _h: continue
+        _h2=re.sub(r'(<meta charset="utf-8"\s*/?>)',lambda m:m.group(1)+_GNOINDEX,_h,count=1,flags=re.I)
+        if _h2==_h: _h2=re.sub(r'(<head[^>]*>)',lambda m:m.group(1)+_GNOINDEX,_h,count=1,flags=re.I)
+        if _h2!=_h:
+            open(_p,'w',encoding='utf-8',newline='').write(_h2); _gn+=1
+print("googlebot noindex 삽입:",_gn,"페이지")
