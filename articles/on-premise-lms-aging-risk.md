@@ -9,7 +9,7 @@ draft: true
 tags: [온프레미스 LMS, 구축형 LMS, LMS 클라우드 전환, LMS 노후화, LMS 유지보수 비용]
 date: 2026-08-07
 updated: 2026-08-07
-author: 맑은소프트 교육운영팀
+author: 안기범
 cover_caption: "구축형 LMS의 부담은 고장으로 오지 않는다. 지원 종료·되돌릴 수 없는 투자·두 갈래 유지비로, 해가 갈수록 조용히 쌓인다."
 faq:
   - q: "온프레미스 LMS를 계속 쓰면 보안이 왜 위험해지나요?"

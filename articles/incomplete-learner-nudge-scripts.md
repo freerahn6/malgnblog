@@ -9,7 +9,7 @@ tags: [미이수자 독려 메일, 수강 독려 문구, 교육 미이수 안내
 date: 2026-12-17
 updated: 2026-12-17
 thumbnail: /assets/img/hrd/incomplete-learner-nudge-scripts/cover.webp
-author: 맑은소프트 교육운영팀
+author: 강이슬
 ---
 
 네 번째 메일은 한 통으로 쓰지 마세요. 남은 사람을 막힌 이유별로 나누고, 각자에게 다음에 할 행동 하나만 적어 보냅니다. 한 번도 접속하지 않은 사람에게는 로그인을, 시험만 남은 사람에게는 응시를 부탁하는 식입니다.

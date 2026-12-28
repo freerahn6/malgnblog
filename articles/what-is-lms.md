@@ -8,7 +8,7 @@ funnel: TOFU
 date: 2026-06-26
 updated: 2026-06-26
 thumbnail: ./images/what-is-lms-cover.webp
-author: 맑은소프트 교육운영팀
+author: 강이슬
 tags: [LMS, 학습관리시스템, 이러닝]
 faq:
   - q: "LMS와 이러닝(e-Learning)은 같은 말인가요?"

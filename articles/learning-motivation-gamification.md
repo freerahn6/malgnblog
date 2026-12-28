@@ -9,7 +9,7 @@ tags: [교육 게이미피케이션, 학습 동기부여, 완주율]
 date: 2026-07-11
 updated: 2026-07-11
 thumbnail: /assets/img/edutech/learning-motivation-gamification/cover.webp
-author: 맑은소프트 교육운영팀
+author: 이채영
 faq:
   - q: "포인트·배지를 넣으면 완주율이 정말 올라가나요?"
     a: "장치 자체가 아니라 '설계'가 올립니다. 포인트·배지가 학습완료·수료 같은 완주 행동에 정확히 연결되고, 이탈 시점에 리마인드가 뒤따를 때 효과가 납니다. 로그인 보상처럼 완주와 무관한 곳에만 걸면 참여는 늘어도 완주는 그대로입니다."

@@ -8,7 +8,7 @@ funnel: TOFU
 tags: ["AI LMS", "AI 튜터", "AI 교육 플랫폼", "에듀테크", "교육 운영"]
 date: 2026-07-28
 updated: 2026-07-28
-author: 맑은소프트 교육운영팀
+author: 이채영
 thumbnail: /assets/img/edutech/ai-tutor-ai-lms-what-changes/cover.webp
 cover_caption: "AI 튜터 화면 앞에서 학습이 진행되는 현장. 도구가 바뀌어도 '질문에 누가 책임지고 답하나'는 여전히 운영의 몫으로 남습니다."
 faq:

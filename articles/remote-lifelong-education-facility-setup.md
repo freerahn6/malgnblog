@@ -8,7 +8,7 @@ funnel: MOFU
 tags: [원격평생교육시설 설립, 원격평생교육원 신고, 원격교육형태 평생교육시설, 평생교육 LMS]
 date: 2026-08-02
 updated: 2026-08-02
-author: 맑은소프트 교육운영팀
+author: 안기범
 thumbnail: /assets/img/lms/remote-lifelong-education-facility-setup/cover.webp
 cover_caption: "정보통신매체로 불특정 다수에게 원격교육을 실시하는 원격평생교육시설의 설립은 인가가 아니라 관할 교육청 신고 대상이다."
 faq:

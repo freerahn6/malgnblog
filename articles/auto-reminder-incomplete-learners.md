@@ -9,7 +9,7 @@ tags: [수강 독려 알림, 미이수자 관리, 완주율]
 date: 2026-07-08
 updated: 2026-07-08
 thumbnail: /assets/img/lms/auto-reminder-incomplete-learners/cover.webp
-author: 맑은소프트 교육운영팀
+author: 강이슬
 faq:
   - q: "미이수자에게 메일, SMS, 쪽지를 한 번에 보낼 수 있나요?"
     a: "네. 통합수강생관리나 수료관리에서 미이수(진도 미달) 대상을 필터로 추린 뒤, 목록 상단의 메일·SMS·쪽지·EXCEL 일괄 액션으로 선택한 인원 전체에 한 번에 발송합니다. 메일은 미리 만들어 둔 메일 템플릿을 불러와 보내면 매번 문구를 다시 쓸 필요가 없습니다."

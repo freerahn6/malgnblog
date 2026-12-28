@@ -9,7 +9,7 @@ tags: [LMS 도입, LMS 구축 비용, 이러닝 솔루션 비교]
 date: 2026-07-05
 updated: 2026-07-05
 thumbnail: /assets/img/lms/lms-adoption-complete-guide-2026/cover.webp
-author: 맑은소프트 교육운영팀
+author: 안기범
 faq:
   - q: "LMS 도입, 가장 먼저 정해야 할 것은 무엇인가요?"
     a: "도입 목적(무엇을 위해 쓰나)을 먼저 확정합니다. 사내 직무교육·유료 이러닝 판매·자격검정·위탁/환급 중 어디에 무게가 실리는지에 따라 필요한 기능과 방식이 갈립니다. 목적이 흐릿하면 기능 비교는 의미가 없습니다."

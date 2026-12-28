@@ -140,13 +140,9 @@ def navhtml(active=''):
     return ('<button type="button" class="navtoggle" id="mnavbtn" aria-label="메뉴 열기" aria-expanded="false" '
             'aria-controls="mnav"><span></span><span></span><span></span></button>'
             '<nav class="main" id="mnav">'+''.join(out)+'</nav>'+NAV_JS)
-# 저자는 팀 이름 하나로 통일한다(2026-12-28 마스터 결정). 지어낸 개인 저자·경력은 구글 기준 기만 신호라 쓰지 않는다.
-TEAM_AUTHOR='맑은소프트 교육운영팀'
-AUTHORS={TEAM_AUTHOR:('','','','✍️')}
+AUTHORS={'안기범':('팀장','TEAM LEAD','AN GI-BEOM','👨‍💼'),'강이슬':('과장','MANAGER','KANG I-SEUL','👩‍💼'),'이채영':('대리','ASSISTANT MANAGER','LEE CHAE-YEONG','👩‍💻'),'한다현':('대리','ASSISTANT MANAGER','HAN DA-HYEON','👩‍🏫')}
 def author_of(a):
-    n=a.get('author') or TEAM_AUTHOR
-    if n not in AUTHORS: n=TEAM_AUTHOR  # 개인 이름이 들어와도 팀 저자로 낸다(2026-12-28)
-    r,re_,en,em=AUTHORS[n]; return n,r,re_,en,em
+    n=a.get('author','교육운영 노트'); r,re_,en,em=AUTHORS.get(n,('','','','✍️')); return n,r,re_,en,em
 COVER={'lms-selection-guide-for-corporate-training':0,'what-is-lms':1,'refund-training-lms-operation-guide':2,
  'legal-mandatory-training-online':3,'self-hosted-vs-cloud-lms':4,'certification-system-build-guide':5,
  'what-is-microlearning':6,'why-own-video-platform':7,'lms-case-studies-3':8,'online-exam-anti-cheating-setup':9,
@@ -271,7 +267,7 @@ PUBLISHER={"@type":"Organization","name":"맑은소프트","url":"https://www.ma
 def jsonld(a,url):
     blocks=[{"@context":"https://schema.org","@type":"Article","headline":a['title'],"description":a.get('description',''),
       "datePublished":a.get('date',''),"dateModified":a.get('date',''),"inLanguage":"ko-KR",
-      "author":{"@type":"Organization","name":author_of(a)[0],"url":SITE+"/"},"publisher":PUBLISHER,
+      "author":{"@type":"Person","name":a.get('author','교육운영 노트')},"publisher":PUBLISHER,
       "image":og_of(a['slug'])[0],"mainEntityOfPage":{"@type":"WebPage","@id":url}},
      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"홈","item":SITE+"/"},
@@ -566,7 +562,7 @@ for a in sorted(arts,key=lambda x:x.get('date',''),reverse=True):
     _u=f"{SITE}/{a['category']}/{a['slug']}/"
     _rss_items+=(f'<item><title>{H.escape(a["title"])}</title><link>{_u}</link>'
         f'<description>{H.escape(a.get("description",""))}</description>'
-        f'<author>{H.escape(author_of(a)[0])}</author><category>{CATL[a["category"]]}</category>'
+        f'<author>{H.escape(a.get("author","맑은소프트"))}</author><category>{CATL[a["category"]]}</category>'
         f'<pubDate>{_rfc822(a.get("date",""))}</pubDate><guid isPermaLink="true">{_u}</guid></item>')
 _rss=('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
     f'<title>맑은소프트 블로그</title><link>{SITE}/</link>'
@@ -908,11 +904,14 @@ if os.path.isfile(_mock):
     #     그래서 선택지를 NAMECARDS 에 실제로 있는 저자로 한정한다. 없는 이름을 고르면
     #     네임택 없이 발행돼 버리는데, 콘솔에서는 그게 안 보이기 때문이다.
     _authors=[]
-    #     2026-12-28: 저자를 팀 이름으로 통일하면서 네임택을 쓰지 않는다 → 네임택이 없어도 선택지에 넣는다.
     for _nm in AUTHORS:
-        _r,_re,_en,_em=AUTHORS[_nm]
-        _authors.append({"name":_nm,"role":_r,"roleEn":_re,"nameEn":_en,
-                         "emoji":_em,"namecard":NAMECARDS.get(_nm,"")})
+        if _nm in NAMECARDS:
+            _r,_re,_en,_em=AUTHORS[_nm]
+            _authors.append({"name":_nm,"role":_r,"roleEn":_re,"nameEn":_en,
+                             "emoji":_em,"namecard":NAMECARDS[_nm]})
+    _missing=[_n for _n in AUTHORS if _n not in NAMECARDS]
+    if _missing:
+        print(f"[경고] 네임택 없는 저자(콘솔 선택지에서 제외): {', '.join(_missing)}")
     _meta={"authors":_authors,
            "categories":[{"key":_k,"label":CATL[_k]} for _k in CATL],
            "funnels":["TOFU","MOFU","BOFU"]}

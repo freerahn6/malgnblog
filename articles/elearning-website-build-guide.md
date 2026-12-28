@@ -7,7 +7,7 @@ slug: elearning-website-build-guide
 funnel: MOFU
 date: 2026-08-11
 updated: 2026-08-11
-author: 맑은소프트 교육운영팀
+author: 강이슬
 cover_caption: "이러닝 홈페이지 제작은 웹사이트를 만드는 일이 아니라, 학습을 관리하는 시스템을 갖추는 일이다."
 tags: [이러닝, 홈페이지제작, LMS구축, 온라인교육]
 faq:
