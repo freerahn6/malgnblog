@@ -9,7 +9,7 @@ tags: [LMS 조직개편, LMS 회원 소속 변경, 회원 일괄갱신, 소속�
 date: 2026-12-23
 updated: 2026-12-23
 thumbnail: /assets/img/lms/lms-january-reorg-org-role-group-cleanup/cover.webp
-author: 강이슬
+author: 맑은소프트 교육운영팀
 ---
 
 새 조직도를 받았다면 회원부터 옮기지 마세요. 지금 상태를 엑셀로 내려받고, 새 소속을 만들고, 부서장들의 관리자 계정을 먼저 정리한 다음에 회원을 옮깁니다. 수강 그룹은 작년 그룹을 고치지 말고 새로 만들고, 퇴사자는 지우지 말고 상태만 중지로 돌립니다.

@@ -10,7 +10,7 @@ date: 2026-12-10
 updated: 2026-12-10
 thumbnail: /assets/img/edutech/addie-model-training-course-design/cover.webp
 cover_caption: "좋은 교육과정은 강의안보다 먼저, '누가 무엇을 할 수 있게 되는가'를 적은 한 줄에서 시작합니다."
-author: 이채영
+author: 맑은소프트 교육운영팀
 faq:
   - q: "ADDIE 모형이란 무엇인가요?"
     a: "ADDIE 모형은 교육과정을 분석(Analysis), 설계(Design), 개발(Development), 실행(Implementation), 평가(Evaluation)의 다섯 단계로 나눠 만드는 교수설계(Instructional Design) 절차입니다. 단계 이름의 첫 글자를 따서 ADDIE라고 부릅니다. 교육을 왜 하는지 확인하고, 무엇을 할 수 있게 할지 정한 다음, 그에 맞는 콘텐츠를 만들고 운영하고 결과를 확인하는 순서를 지키게 해 주는 것이 핵심입니다."

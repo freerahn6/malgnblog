@@ -8,7 +8,7 @@ funnel: TOFU
 tags: [민간자격증 등록 방법, 민간자격 등록 절차, 민간자격 등록 요건]
 date: 2026-07-22
 updated: 2026-07-22
-author: 한다현
+author: 맑은소프트 교육운영팀
 thumbnail: /assets/img/certification/private-qualification-registration-guide/cover.webp
 faq:
   - q: "민간자격을 등록하면 국가에서 인정받은 자격이 되나요?"

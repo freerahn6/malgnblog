@@ -7,7 +7,7 @@ slug: edutech-trends-2026
 funnel: TOFU
 date: 2026-07-16
 updated: 2026-07-16
-author: 이채영
+author: 맑은소프트 교육운영팀
 tags: [에듀테크, 교육AI, 학습트렌드]
 faq:
   - q: "에듀테크 트렌드 2026 중 교육 담당자가 가장 먼저 손대야 할 것은 무엇인가요?"

@@ -7,7 +7,7 @@ slug: video-security-drm-watermark-player
 funnel: BOFU
 date: 2026-07-29
 updated: 2026-07-29
-author: 이채영
+author: 맑은소프트 교육운영팀
 tags: [영상보안, DRM, 멀티DRM, 영상 워터마크, 보안 플레이어]
 thumbnail: "/assets/img/video/video-security-drm-watermark-player/cover.webp"
 cover_caption: "영상보안은 한 겹으로 끝나지 않는다 — 전송·재생·화면·사후 추적을 겹겹이 쌓아야 하고, 위캔디오는 이 계층을 한 플랫폼에서 제공한다."

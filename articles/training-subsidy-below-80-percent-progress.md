@@ -9,7 +9,7 @@ tags: [사업주 직업능력개발훈련, 환급과정 진도율, 원격훈련 
 date: 2026-12-15
 updated: 2026-12-15
 thumbnail: /assets/img/hrd/training-subsidy-below-80-percent-progress/cover.webp
-author: 한다현
+author: 맑은소프트 교육운영팀
 ---
 
 인터넷 원격훈련이라면 0원이 아닙니다. 진도율이 50% 이상 80% 미만인 직원도 훈련비 일부를 지원받습니다. 진도율 70%에서 멈췄다면 수료한 직원 기준금액의 56%가 나옵니다.

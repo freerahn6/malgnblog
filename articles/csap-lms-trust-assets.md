@@ -8,7 +8,7 @@ funnel: BOFU
 date: 2026-07-27
 updated: 2026-07-27
 thumbnail: ./images/csap-lms-trust-assets-thumb.webp
-author: 안기범
+author: 맑은소프트 교육운영팀
 tags: [CSAP 인증 LMS, LMS 업체 선정, 맑은소프트 신뢰자산]
 faq:
   - q: "LMS 업체를 고를 때 CSAP 인증이 왜 중요한가요?"

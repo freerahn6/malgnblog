@@ -8,7 +8,7 @@ funnel: MOFU
 date: 2026-06-27
 updated: 2026-06-27
 thumbnail: ./images/legal-mandatory-training-online-thumb.webp
-author: 한다현
+author: 맑은소프트 교육운영팀
 tags: [법정의무교육, 온라인 이수관리, 기업교육]
 faq:
   - q: "법정의무교육은 온라인으로 이수해도 인정되나요?"

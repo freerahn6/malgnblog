@@ -8,7 +8,7 @@ funnel: TOFU
 tags: ["블렌디드 러닝", "플립러닝", "집합교육", "온라인 진도율", "통합 이수관리"]
 date: 2026-07-30
 updated: 2026-07-30
-author: 이채영
+author: 맑은소프트 교육운영팀
 thumbnail: /assets/img/edutech/blended-learning-design-guide/cover.webp
 cover_caption: "집합교육의 강의 화면과 학습자 각자의 노트북이 한 공간에 있는 블렌디드 러닝 현장. 관건은 '섞는 것'이 아니라 온라인 진도와 집합 출결을 하나의 이수로 합치는 운영입니다."
 faq:
