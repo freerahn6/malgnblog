@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://blog.malgnsoft.com/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://blog.malgnsoft.com/all/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://blog.malgnsoft.com/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://blog.malgnsoft.com/all/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/news/</loc><lastmod>2026-11-05</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/lms/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://blog.malgnsoft.com/hrd/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://blog.malgnsoft.com/hrd/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/certification/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/video/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/edutech/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
@@ -12,7 +12,7 @@
   <url><loc>https://blog.malgnsoft.com/hrd/refund-training-lms-operation-guide/</loc><lastmod>2026-06-24</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/certification/certification-system-build-guide/</loc><lastmod>2026-06-25</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/lms/what-is-lms/</loc><lastmod>2026-06-26</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://blog.malgnsoft.com/hrd/legal-mandatory-training-online/</loc><lastmod>2026-06-27</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://blog.malgnsoft.com/hrd/legal-mandatory-training-online/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/lms/self-hosted-vs-cloud-lms/</loc><lastmod>2026-06-28</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/edutech/what-is-microlearning/</loc><lastmod>2026-06-29</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/lms/online-exam-anti-cheating-setup/</loc><lastmod>2026-06-30</lastmod><changefreq>monthly</changefreq></url>
@@ -106,4 +106,5 @@
   <url><loc>https://blog.malgnsoft.com/lms/lms-january-reorg-org-role-group-cleanup/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/hrd/external-instructor-fee-withholding-tax/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://blog.malgnsoft.com/hrd/safety-health-training-online-recognition/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://blog.malgnsoft.com/hrd/legal-training-2027-changes/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq></url>
 </urlset>
