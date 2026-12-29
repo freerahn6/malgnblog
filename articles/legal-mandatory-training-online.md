@@ -6,7 +6,7 @@ cluster: B
 slug: legal-mandatory-training-online
 funnel: MOFU
 date: 2026-06-27
-updated: 2026-06-27
+updated: 2026-12-29
 thumbnail: ./images/legal-mandatory-training-online-thumb.webp
 author: 한다현
 tags: [법정의무교육, 온라인 이수관리, 기업교육]
@@ -36,7 +36,7 @@ faq:
 <tbody>
 <tr><td>직장 내 성희롱 예방교육</td><td>근로자를 사용하는 사업장(관할 기준 확인)</td><td>연 1회(관할 기준 확인)</td><td>남녀고용평등법 계열</td><td>가능(요건 확인)</td></tr>
 <tr><td>개인정보 보호교육</td><td>개인정보 취급자(관할 기준 확인)</td><td>연 단위 권고(관할 기준 확인)</td><td>개인정보 보호법 계열</td><td>가능(요건 확인)</td></tr>
-<tr><td>산업안전보건교육</td><td>일정 규모 이상 사업장 근로자(관할 기준 확인)</td><td>정기·분기 등(관할 기준 확인)</td><td>산업안전보건법 계열</td><td>일부 가능·집체 병행 요건 확인</td></tr>
+<tr><td>산업안전보건교육</td><td>일정 규모 이상 사업장 근로자(관할 기준 확인)</td><td>정기교육 매반기(사무직·판매직 6시간 이상, 그 밖의 근로자 12시간 이상) · 관리감독자 연 16시간 이상(<a href="/hrd/safety-health-training-online-recognition/">자세히</a>)</td><td>산업안전보건법 계열</td><td>일부 가능·집체 병행 요건 확인</td></tr>
 <tr><td>장애인 인식개선교육</td><td>상시근로자 사업장(관할 기준 확인)</td><td>연 1회(관할 기준 확인)</td><td>장애인고용촉진법 계열</td><td>가능(요건 확인)</td></tr>
 <tr><td>퇴직연금교육</td><td>퇴직연금제도 도입 사업장(관할 기준 확인)</td><td>연 1회(관할 기준 확인)</td><td>근로자퇴직급여보장법 계열</td><td>가능(요건 확인)</td></tr>
 </tbody>
